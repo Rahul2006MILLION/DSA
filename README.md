@@ -4202,27 +4202,12 @@ Otherwise, we update the index in the dictionary since the latest occurrence is 
 
 ```python
 class Solution:
-    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
-        d = {}
-
-        for i in range(len(nums)):
-
-            # Number seen for the first time
-            if nums[i] not in d:
-                d[nums[i]] = i
-
-            # Duplicate found
-            else:
-                a = i - d[nums[i]]
-
-                # Indices are within k distance
-                if a <= k:
-                    return True
-
-                # Update with latest index
-                else:
-                    d[nums[i]] = i
-
+    def containsNearbyDuplicate(self, nums: list[int], k: int) -> bool:
+        d={}
+        for i in range(0,len(nums)):
+            if (nums[i] in d and abs(d[nums[i]]-i)<=k):
+                return True
+            d[nums[i]]=i
         return False
 ```
 
