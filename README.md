@@ -14571,3 +14571,35 @@ s = "cb34"
 - `4` removes `c`.
 - No characters remain.
   
+
+
+# 383. Ransom Note
+
+## Description
+Given two strings, `ransomNote` and `magazine`, determine whether `ransomNote` can be constructed using the characters available in `magazine`.
+
+Each character in `magazine` can only be used once.
+
+## Python Code
+```python
+from collections import defaultdict
+
+class Solution:
+    def canConstruct(self, ransomNote: str, magazine: str) -> bool:
+        d = defaultdict(int)
+
+        for i in magazine:
+            d[i] += 1
+
+        for i in ransomNote:
+            if i not in d or d[i] == 0:
+                return False
+            d[i] -= 1
+
+        return True
+```
+
+## Complexity Analysis
+
+- **Time Complexity:** O(n + m) — We traverse both strings once.
+- **Space Complexity:** O(k) — The dictionary stores the frequency of distinct characters, where k is the number of distinct characters in `magazine`.
