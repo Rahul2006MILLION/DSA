@@ -14588,3 +14588,74 @@ class Solution:
 
 - **Time Complexity:** O(n + m) — We traverse both strings once.
 - **Space Complexity:** O(k) — The dictionary stores the frequency of distinct characters, where k is the number of distinct characters in `magazine`.
+
+
+# 49. Group Anagrams
+
+## Problem Description
+
+Given an array of strings `strs`, group the anagrams together. You can return the answer in any order.
+
+Anagrams are words that contain the same characters with the same frequency, but may appear in a different order.
+
+### Example
+
+**Input:**
+```python
+strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
+```
+
+**Output:**
+```python
+[["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+```
+
+## Python Solution
+
+```python
+from collections import defaultdict
+
+class Solution:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        d = defaultdict(list)
+
+        for i in strs:
+            a = "".join(sorted(i))
+            d[a].append(i)
+
+        return list(d.values())
+```
+
+## Approach
+
+1. Create a dictionary using `defaultdict(list)` to store groups of anagrams.
+2. Iterate through every string in the input array.
+3. Sort the characters of each string to generate a common key.
+4. Use the sorted string as the dictionary key.
+5. Append the original string to the corresponding key.
+6. Return all dictionary values as a list.
+
+**Key Idea:** Anagrams have identical sorted character sequences. Therefore, sorted strings can be used as keys to group anagrams together.
+
+## Complexity Analysis
+
+Let:
+- `N` = Number of strings in the input array.
+- `K` = Maximum length of a string.
+
+### Time Complexity: O(N × K log K)
+
+- Iterating through all strings takes O(N).
+- Sorting each string takes O(K log K).
+- Inserting each string into the dictionary takes O(1) average time.
+
+Therefore, the overall time complexity is **O(N × K log K)**.
+
+### Space Complexity: O(N × K)
+
+- The dictionary stores all N original strings.
+- Each string contains at most K characters.
+- The sorted keys also require additional storage.
+
+Therefore, the overall space complexity is **O(N × K)**.
+
