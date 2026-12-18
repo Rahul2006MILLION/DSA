@@ -5310,31 +5310,16 @@ Finally, we verify that every character in `ds` exists in `dt` and that their fr
 ```python
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        ds = {}
-        dt = {}
-
-        if len(s) != len(t):
-            return False
-
-        for i in range(0, len(s)):
-            if s[i] not in ds:
-                ds[s[i]] = 1
-            else:
-                ds[s[i]] += 1
-
-        for i in range(0, len(t)):
-            if t[i] not in dt:
-                dt[t[i]] = 1
-            else:
-                dt[t[i]] += 1
-
-        for i in ds:
-            if i not in dt:
+        d=defaultdict(int)
+        for i in s:
+            d[i]+=1
+        for i in t:
+            if(i not in d or d[i]==0):
                 return False
-            if ds[i] != dt[i]:
-                return False
-
-        return True
+            d[i]-=1
+            if(d[i]==0):
+                d.pop(i)
+        return len(d)==0
 ```
 
 ---
