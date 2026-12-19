@@ -14659,3 +14659,132 @@ Therefore, the overall time complexity is **O(N × K log K)**.
 
 Therefore, the overall space complexity is **O(N × K)**.
 
+
+# K Radius Subarray Averages
+
+## Problem Description
+
+Given an integer array `nums` and an integer `k`, calculate the average of every subarray of size `2 * k + 1`, centered at each index.
+
+- The window contains `k` elements on the left.
+- The center element.
+- `k` elements on the right.
+
+If there are not enough elements on either side to form a complete window, return `-1` for that index.
+
+## Python Solution
+
+```python
+def getAverages(nums, k):
+    window = (2 * k) + 1
+    summ = 0
+
+    ans = [-1] * len(nums)
+
+    # Calculate the sum of the first window
+    for i in range(window):
+        summ += nums[i]
+
+    ans[k] = summ // window
+
+    # Slide the window
+    for i in range(k + 1, len(nums) - k):
+        summ = summ + nums[i + k] - nums[i - k - 1]
+        ans[i] = summ // window
+
+    return ans
+
+
+nums = [7, 4, 3, 9, 1, 8, 5, 2, 6]
+k = 3
+
+print(getAverages(nums, k))
+```
+
+## Understanding the Loop Ranges
+
+### 1. First Loop
+
+```python
+for i in range(window):
+    summ += nums[i]
+```
+
+- `window = 2 * k + 1`
+- When `k = 3`, window size becomes `7`.
+- `range(7)` generates indices `0, 1, 2, 3, 4, 5, 6`.
+- This calculates the sum of the first complete window.
+
+The first window is:
+
+`[7, 4, 3, 9, 1, 8, 5]`
+
+Its center index is `3`.
+
+### 2. Second Loop (Sliding Window)
+
+```python
+for i in range(k + 1, len(nums) - k):
+    summ = summ + nums[i + k] - nums[i - k - 1]
+    ans[i] = summ // window
+```
+
+This loop moves the window one position to the right.
+
+**Understanding the range:**
+
+For the given input:
+
+- `k = 3`
+- `len(nums) = 9`
+- Starting index = `k + 1 = 4`
+- Ending boundary = `len(nums) - k = 6`
+
+Therefore:
+
+`range(4, 6)` generates indices `4, 5`.
+
+Why?
+
+- Index `3` was already calculated in the first loop.
+- Index `4` is the next center.
+- Index `5` is the next center.
+- Index `6` cannot be a center because it does not have 3 elements on its right.
+
+**Understanding the sliding formula:**
+
+```python
+summ = summ + nums[i + k] - nums[i - k - 1]
+```
+
+It performs two operations:
+
+1. Add the new element entering the window from the right.
+2. Subtract the old element leaving the window from the left.
+
+For example, when `i = 4`:
+
+- New element: `nums[7] = 2`
+- Removed element: `nums[0] = 7`
+
+Instead of calculating the entire window sum again, we simply update the previous sum.
+
+This makes the solution efficient.
+
+## Complexity Analysis
+
+| Complexity | Value | Explanation |
+|---|---|---|
+| Time Complexity | O(n) | Each element is processed at most a constant number of times. |
+| Space Complexity | O(n) | The answer array stores n elements. |
+
+## Key Takeaway
+
+The Sliding Window technique avoids repeatedly calculating the sum of overlapping subarrays.
+
+Instead of calculating every window from scratch, we:
+- Add the incoming element.
+- Remove the outgoing element.
+- Calculate the new average.
+
+This reduces the time complexity from O(n * k) in a straightforward repeated-sum approach to O(n).
