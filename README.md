@@ -14788,3 +14788,57 @@ Instead of calculating every window from scratch, we:
 - Calculate the new average.
 
 This reduces the time complexity from O(n * k) in a straightforward repeated-sum approach to O(n).
+
+
+
+# 2716. Minimize String Length
+
+## Problem Description
+
+Given a string `s`, we can perform the following operations:
+
+1. Choose an index `i` and delete the closest occurrence of the same character to its left, if one exists.
+2. Choose an index `i` and delete the closest occurrence of the same character to its right, if one exists.
+
+The goal is to minimize the length of the string by performing these operations zero or more times.
+
+Return the minimum possible length of the string.
+
+## Approach: HashSet
+
+The key observation is that we only need to count the number of distinct characters in the string.
+
+- Duplicate occurrences of a character can be removed.
+- At least one occurrence of every distinct character must remain.
+- Python's `set()` automatically stores only unique elements.
+
+Therefore, the minimum string length is equal to the number of distinct characters.
+
+## Python Solution
+
+```python
+class Solution:
+    def minimizedStringLength(self, s: str) -> int:
+        return len(set(s))
+```
+
+## Complexity Analysis
+
+- **Time Complexity:** O(n) — Converting the string into a set takes linear expected time.
+- **Space Complexity:** O(k) — The set stores only distinct characters, where k is the number of unique characters.
+
+## Example
+
+**Input:**
+```python
+s = "aaabc"
+```
+
+**Output:**
+```python
+3
+```
+
+**Explanation:**
+
+The distinct characters are `a`, `b`, and `c`. All duplicate occurrences can be removed, leaving a minimum string length of 3.
