@@ -14842,3 +14842,77 @@ s = "aaabc"
 **Explanation:**
 
 The distinct characters are `a`, `b`, and `c`. All duplicate occurrences can be removed, leaving a minimum string length of 3.
+
+
+# Next Greater Element I
+
+## Problem Description
+
+Given two integer arrays `nums1` and `nums2`, where `nums1` is a subset of `nums2`, find the next greater element for every element in `nums1`.
+
+The next greater element of a number `x` is the first number greater than `x` that appears to its right in `nums2`.
+
+If no greater element exists, return `-1`.
+
+## Approach: Monotonic Stack + Hash Map
+
+We use a **Monotonic Stack** to efficiently find the next greater element for every number in `nums2`.
+
+1. Create an empty stack and a dictionary.
+2. Traverse `nums2` from left to right.
+3. For every element, check whether it is greater than the top element of the stack.
+4. If it is greater, pop the smaller element from the stack and store its next greater element in the dictionary.
+5. Continue popping while the current element is greater than the stack's top element.
+6. Push the current element into the stack.
+7. Finally, traverse `nums1` and use the dictionary to construct the result. If an element is not present in the dictionary, append `-1`.
+
+## Python Code
+
+```python
+class Solution:
+    def nextGreaterElement(self, nums1: list[int], nums2: list[int]) -> list[int]:
+        d = {}
+        stack = []
+        res = [-1] * len(nums1)
+
+        for i in range(0, len(nums2)):
+            while stack and nums2[i] > stack[-1]:
+                val = stack.pop()
+                d[val] = nums2[i]
+
+            stack.append(nums2[i])
+
+        for i in range(0, len(nums1)):
+            if nums1[i] in d:
+                res[i] = d[nums1[i]]
+
+        return res
+```
+
+## Example
+
+**Input:**
+```python
+nums1 = [4, 1, 2]
+nums2 = [1, 3, 4, 2]
+```
+
+**Output:**
+```python
+[-1, 3, -1]
+```
+
+**Explanation:**
+
+- 4 has no greater element to its right, so the answer is -1.
+- 1's next greater element is 3.
+- 2 has no greater element to its right, so the answer is -1.
+
+## Complexity Analysis
+
+- **Time Complexity:** O(n + m), where n is the length of `nums2` and m is the length of `nums1`.
+- **Space Complexity:** O(n), for the stack and dictionary.
+
+## Key Concept
+
+**Monotonic Stack:** A stack-based technique that maintains elements in a particular order to efficiently solve problems involving next greater or smaller elements.
