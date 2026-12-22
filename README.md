@@ -14916,3 +14916,82 @@ nums2 = [1, 3, 4, 2]
 ## Key Concept
 
 **Monotonic Stack:** A stack-based technique that maintains elements in a particular order to efficiently solve problems involving next greater or smaller elements.
+
+
+
+# Final Prices With a Special Discount in a Shop
+
+**Problem:** [LeetCode 1475 – Final Prices With a Special Discount in a Shop](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/)
+
+## Problem Description
+
+You are given an integer array `prices`, where `prices[i]` represents the price of the `i-th` item in a shop.
+
+There is a special discount for each item. The discount is equal to the price of the first item to its right whose price is less than or equal to the current item's price.
+
+If no such item exists, no discount is applied.
+
+Return the final prices after applying the discounts.
+
+## Approach: Monotonic Stack
+
+We use a **Monotonic Stack** to find the Next Smaller or Equal Element to the Right.
+
+1. Create an empty stack to store indices of prices.
+2. Traverse the array from left to right.
+3. For every current element, compare its price with the price at the index stored at the top of the stack.
+4. If the current price is less than or equal to the price at the top index, a discount has been found.
+5. Pop the index from the stack and subtract the current price from the original price at that index.
+6. Continue checking using a `while` loop because one current element can provide discounts to multiple previous elements.
+7. Push the current index into the stack.
+8. Return the updated prices array.
+
+## Python Solution
+
+```python
+class Solution:
+    def finalPrices(self, prices: list[int]) -> list[int]:
+        stk = []
+
+        for i in range(len(prices)):
+            while stk and prices[i] <= prices[stk[-1]]:
+                idx = stk.pop()
+                prices[idx] -= prices[i]
+
+            stk.append(i)
+
+        return prices
+```
+
+## Example
+
+**Input:**
+```python
+prices = [8, 4, 6, 2, 3]
+```
+
+**Output:**
+```python
+[4, 2, 4, 2, 3]
+```
+
+**Explanation:**
+
+- `8` receives a discount of `4` → `8 - 4 = 4`.
+- `4` receives a discount of `2` → `4 - 2 = 2`.
+- `6` receives a discount of `2` → `6 - 2 = 4`.
+- `2` has no discount.
+- `3` has no discount.
+
+## Complexity Analysis
+
+- **Time Complexity:** O(n) – Every index is pushed into and popped from the stack at most once.
+- **Space Complexity:** O(n) – The stack can store up to n indices in the worst case.
+
+## Key Concept Learned
+
+- Monotonic Stack
+- Next Smaller or Equal Element to the Right
+- Storing indices instead of values
+- Using a `while` loop to resolve multiple previous elements
+- In-place array modification
