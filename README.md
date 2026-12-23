@@ -14995,3 +14995,82 @@ prices = [8, 4, 6, 2, 3]
 - Storing indices instead of values
 - Using a `while` loop to resolve multiple previous elements
 - In-place array modification
+
+
+
+# Decode String – LeetCode 394
+
+## Description
+
+Given an encoded string, decode it by expanding patterns of the form `k[encoded_string]`, where the substring inside square brackets is repeated exactly `k` times.
+
+This solution uses a **Stack** to handle nested brackets.
+
+### Approach
+
+1. Traverse the string character by character.
+2. Push characters onto the stack until a closing bracket `]` is encountered.
+3. Pop characters until `[` is found to reconstruct the encoded substring.
+4. Remove the opening bracket.
+5. Extract the repetition count by popping consecutive digits.
+6. Repeat the decoded substring using string multiplication.
+7. Push the repeated string back onto the stack.
+8. Finally, join all stack elements to obtain the decoded string.
+
+## Python Solution
+
+```python
+class Solution:
+    def decodeString(self, s: str) -> str:
+        stk = []
+
+        for i in s:
+            if i != "]":
+                stk.append(i)
+            else:
+                char = ""
+
+                while stk and stk[-1] != "[":
+                    char = stk.pop() + char
+
+                stk.pop()
+
+                num = ""
+
+                while stk and stk[-1].isdigit():
+                    num = stk.pop() + num
+
+                stk.append(int(num) * char)
+
+        return "".join(stk)
+```
+
+## Complexity Analysis
+
+Let:
+- `n` = length of the encoded input string.
+- `L` = length of the final decoded string.
+- `d_j` = length of the substring reconstructed at the j-th closing bracket.
+
+**Time Complexity:** 
+
+`O(n + L + Σ d_j²)` in the worst case for this implementation.
+
+- Traversing the input takes O(n).
+- Reconstructing substrings using repeated string prepending can take O(d_j²) per closing bracket.
+- Repeating strings and joining the final result also require time proportional to the generated output.
+
+**Space Complexity:**
+
+`O(n + L)`
+
+- The stack stores encoded characters and decoded string segments.
+- Intermediate decoded strings and the final output require additional memory.
+
+## Key Concepts
+
+- Stack (LIFO)
+- String manipulation
+- Nested expressions
+- Digit extraction
+- String multiplication
