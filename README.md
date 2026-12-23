@@ -9280,28 +9280,22 @@ A **stack** is used to store opening brackets.
 
 ## Python Code
 
-
-def g():
-
-    class Solution:
+```
+class Solution:
     def isValid(self, s: str) -> bool:
-        d={
-        '}':'{',
-        ']':'[',
-        ')':'('
-        }
-        l=[]
-        for i in range(0,len(s)):
-            if(s[i] in d):
-                if(l and (d[s[i]] in l[-1])):
-                    l.pop()
-                else:
-                    return False
+        stk=[]
+        d={")":"(", ']':'[', '}':'{'}
+        l=[")","}",']']
+        for i in s:
+            if(i not in l):
+                stk.append(i)
             else:
-                l.append(s[i])
-        return len(l)==0
-print(g())
-
+                if(stk and stk[-1]==d[i]):
+                    stk.pop()
+                else:
+                    stk.append(i)
+        return len(stk)==0
+```
 ## Time Complexity
 
 O(n)
