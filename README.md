@@ -15068,3 +15068,53 @@ Let:
 - Nested expressions
 - Digit extraction
 - String multiplication
+
+
+
+
+# 1190. Reverse Substrings Between Each Pair of Parentheses
+
+## Approach: Stack
+
+### Python Solution
+
+```python
+class Solution:
+    def reverseParentheses(self, s: str) -> str:
+        stk = []
+        for i in s:
+            if i != ")":
+                stk.append(i)
+            else:
+                char = ""
+                while stk and stk[-1] != '(':
+                    char += stk.pop()[::-1]
+                stk.pop()
+                stk.append(char)
+
+        return "".join(stk)
+```
+
+### Explanation
+
+- Use a stack to store characters while traversing the string.
+- If the character is not `)`, push it into the stack.
+- When `)` is encountered, pop characters until the matching `(` is found.
+- Reverse the popped characters and combine them into a substring.
+- Remove the opening parenthesis and push the reversed substring back into the stack.
+- Finally, join all elements in the stack to obtain the resulting string without parentheses.
+
+### Time Complexity
+
+**O(n²)**
+
+- Traversing the string takes O(n).
+- String concatenation and reversal can take additional time.
+- In the worst case, repeated string concatenation can result in O(n²) time.
+
+### Space Complexity
+
+**O(n)**
+
+- The stack stores characters and intermediate reversed substrings.
+- The additional space required is proportional to the input string length.
